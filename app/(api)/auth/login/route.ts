@@ -1,3 +1,6 @@
-export async function GET(request:Request){
-    return new Response("Hello, Next.js! from the backend NEXTAPI")
+import { NextResponse } from "next/server";
+
+export async function POST(request:Request,response:Response){
+    const { email, password } = await request.json();
+    return new NextResponse(`${email} , ${password}`, { status: 200 });
 }

@@ -18,7 +18,7 @@ const Navbar = () => {
             </ul>
         </div>
         <div className="navButtons">
-            <Link href="/signup" className='mr-6'><Button variant="ghost" className='text-black/80'>Sign Up</Button></Link>
+            <Link href="/register" className='mr-6'><Button variant="ghost" className='text-black/80 cursor-pointer'>Sign Up</Button></Link>
             <Link href="/login"><Button className='bg-black/80 text-white'>Log In</Button></Link>
         </div>
     </div>
