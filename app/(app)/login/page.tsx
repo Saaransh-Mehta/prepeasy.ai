@@ -17,6 +17,8 @@ const page = () => {
       email,password
     }).then((res)=>{
       console.log(res)
+    }).catch((err)=>{
+      console.log(err)
     })
     console.log(response)
   }

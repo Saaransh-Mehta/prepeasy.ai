@@ -4,11 +4,22 @@ import { Button } from '@/components/ui/button'
 import React, { useRef, useState } from 'react'
 import doodleImg from '@/public/doodle.png'
 import Link from 'next/link'
+import axios from 'axios'
 
 const page = () => {
     const inputRef = useRef(null)
     const [email,setEmail] = useState("")
     const [password,setPassword] = useState("")
+    const [confirmPassword,setConfirmPassword] = useState("")
+
+    const handleSubmit = (e:React.FormEvent) => {
+        e.preventDefault()
+        const response = axios.post('/auth/register',{
+            email,password,confirmPassword
+        })
+        console.log(response)
+
+    }
     return (
     <div className='min-h-screen max-w-7xl mx-auto flex justify-center items-center register-section '>
         <div className="register-box border border-neutral w-full rounded-xl p-6 md:p-10 shadow-lg flex flex-row justofy-between gap-6 md:gap-10">
@@ -30,14 +41,14 @@ const page = () => {
             </div>
             <div className="confirm-password-section">
             <label className='text-sm'>Confirm Password: </label>
-            <CustomInput ref={inputRef} type='password' className=''/>
+            <CustomInput value={confirmPassword} onChange={(e)=>setConfirmPassword(e.target.value)} ref={inputRef} type='password' className=''/>
             </div>
             <div className="register-button mt-3 mb-2">
-                <Button className='w-full'>Register</Button>
+                <Button onClick={handleSubmit} className='w-full'>Register</Button>
             </div>
             <hr />
             <div className="login-google-button mt-3">
-                <Button variant={'outline'} className=' w-full'>              <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  className="icon icon-tabler icons-tabler-filled icon-tabler-brand-google"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 2a9.96 9.96 0 0 1 6.29 2.226a1 1 0 0 1 .04 1.52l-1.51 1.362a1 1 0 0 1 -1.265 .06a6 6 0 1 0 2.103 6.836l.001 -.004h-3.66a1 1 0 0 1 -.992 -.883l-.007 -.117v-2a1 1 0 0 1 1 -1h6.945a1 1 0 0 1 .994 .89c.04 .367 .061 .737 .061 1.11c0 5.523 -4.477 10 -10 10s-10 -4.477 -10 -10s4.477 -10 10 -10z" /></svg>Register With Google</Button>
+                <Button variant={'outline'} className=' w-full'> <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  className="icon icon-tabler icons-tabler-filled icon-tabler-brand-google"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 2a9.96 9.96 0 0 1 6.29 2.226a1 1 0 0 1 .04 1.52l-1.51 1.362a1 1 0 0 1 -1.265 .06a6 6 0 1 0 2.103 6.836l.001 -.004h-3.66a1 1 0 0 1 -.992 -.883l-.007 -.117v-2a1 1 0 0 1 1 -1h6.945a1 1 0 0 1 .994 .89c.04 .367 .061 .737 .061 1.11c0 5.523 -4.477 10 -10 10s-10 -4.477 -10 -10s4.477 -10 10 -10z" /></svg>Register With Google</Button>
             </div>
             </div>
             </form>
