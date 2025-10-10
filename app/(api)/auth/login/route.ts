@@ -25,7 +25,7 @@ export async function POST(request:Request,response:Response){
         return NextResponse.json({message:"User not found"}, {status:404})
     }
 
-    const isPasswordCorrect = await bcryptjs.compare(user.password,password)
+    const isPasswordCorrect = await bcryptjs.compare(password, user.password);
     if(!isPasswordCorrect){
         return NextResponse.json({message:"Invalid Credentials"}, {status:400})
     }
@@ -33,7 +33,7 @@ export async function POST(request:Request,response:Response){
     const token = jwt.sign(
         { id: email },
         process.env.JWT_KEY as string,
-        { expiresIn: '24h' }
+        { expiresIn: '1h' }
     )
 
     const cookie = serialize('token', token, {
@@ -44,7 +44,7 @@ export async function POST(request:Request,response:Response){
         path: '/',
     });
 
-    const res = NextResponse.json({ message: "Login successful" }, { status: 200 });
+    const res = NextResponse.json({data:user }, { status: 200 });
     res.headers.set('Set-Cookie', cookie);
     return res;
 }

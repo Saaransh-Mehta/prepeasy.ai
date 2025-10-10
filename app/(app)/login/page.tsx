@@ -4,9 +4,15 @@ import { Button } from '@/components/ui/button';
 import axios from 'axios';
 import Link from 'next/link';
 import React,{ReactEventHandler, useRef, useState} from 'react'
+import toast,{ Toaster } from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { useUserStore } from '@/store/userStore';
 
 const page = () => {
-
+const {setUser,user} = useUserStore()
+  const router = useRouter()
+  const success = ()=> toast.success("Logged in Successfully")
+  const error = (err:string)=> toast.error(err)
   const inputRef = useRef<HTMLInputElement>(null);
   const [email,setEmail] = useState("")
   const [password,setPassword] = useState("")
@@ -16,11 +22,18 @@ const page = () => {
     const response = await axios.post('/auth/login',{
       email,password
     }).then((res)=>{
-      console.log(res)
+      if(res.status === 200){
+        success()
+        setUser({email:res.data.data.email,name:res.data.data.name}as any)
+        setTimeout(() => {
+          router.push('/main-panel')
+        }, 1500);
+      }
     }).catch((err)=>{
-      console.log(err)
+      error(err.response.data.message)
+      
     })
-    console.log(response)
+    
   }
 
 
@@ -28,6 +41,7 @@ const page = () => {
   return (
     <>
     <div className='md:max-w-7xl w-full min-h-screen mx-auto flex flex-col justify-center items-center '>
+      <Toaster position='top-center'/>
       <div className="logo-head">
         <h1 className='font-semibold text-2xl mb-32 '>PrepEase.com</h1>
       </div>

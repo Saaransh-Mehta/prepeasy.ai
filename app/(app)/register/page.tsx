@@ -5,23 +5,36 @@ import React, { useRef, useState } from 'react'
 import doodleImg from '@/public/doodle.png'
 import Link from 'next/link'
 import axios from 'axios'
+import { useRouter } from 'next/navigation'
+import toast,{Toaster} from 'react-hot-toast'
 
 const page = () => {
+    const router = useRouter()
     const inputRef = useRef(null)
     const [email,setEmail] = useState("")
     const [password,setPassword] = useState("")
     const [confirmPassword,setConfirmPassword] = useState("")
+    const success = ()=> toast.success("Registered Successfully")
+    const error = (err:string)=> toast.error(err)
 
     const handleSubmit = (e:React.FormEvent) => {
         e.preventDefault()
         const response = axios.post('/auth/register',{
             email,password,confirmPassword
+        }).then((res)=>{
+            if(res.status === 201){
+                router.push('/login')
+                success()
+            }
+        }).catch((err)=>{
+            error(err.response.data.message)
         })
-        console.log(response)
+        
 
     }
     return (
     <div className='min-h-screen max-w-7xl mx-auto flex justify-center items-center register-section '>
+        <Toaster position='top-center'/>
         <div className="register-box border border-neutral w-full rounded-xl p-6 md:p-10 shadow-lg flex flex-row justofy-between gap-6 md:gap-10">
             <div className="left-section md:max-w-[50%] flex flex-col">
                 <div className="left-section-head">
